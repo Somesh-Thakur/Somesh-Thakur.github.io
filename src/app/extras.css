@@ -42,9 +42,11 @@
 
 /* ───────── bookmark tabs ───────── */
 .tabs { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 25; }
-.tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tabs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: clamp(3px, 0.6vh, 6px); }
 .tabs a {
-  display: block; padding: 14px 7px; text-decoration: none; font-weight: 700; font-size: 0.85rem;
+  /* sized from the window height so all the tabs fit on short laptop screens too */
+  display: block; padding: clamp(6px, 1.5vh, 14px) 7px; text-decoration: none; font-weight: 700;
+  font-size: clamp(0.62rem, 1.5vh, 0.85rem);
   writing-mode: vertical-rl;
   border: 2px solid var(--ink); border-right: 0; border-radius: 10px 0 0 10px;
   transform: translateX(8px);
@@ -56,7 +58,7 @@
 .tabs li:nth-child(4n + 4) a { background: #fbf9f2; }
 .tabs a:hover { transform: translateX(2px); }
 .tabs a[aria-current="true"] { transform: translateX(-8px); box-shadow: -3px 3px 0 rgba(31, 27, 23, 0.85); }
-@media (max-width: 900px) { .tabs { display: none; } }
+@media (max-width: 900px), (max-height: 500px) { .tabs { display: none; } }
 
 /* ───────── achievement toast + confetti ───────── */
 .toast-wrap { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 70; pointer-events: none; }
@@ -133,7 +135,8 @@ kbd {
 .sticky-from time { font-family: var(--hand); font-size: 0.75rem; opacity: 0.75; align-self: flex-end; }
 
 /* ───────── guestbook form ───────── */
-.sign { display: grid; gap: 16px; max-width: 640px; margin-top: 1.4em; }
+.sign { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 640px; margin-top: 1.4em; }
+.sign input:not([type="radio"]):not(.trap), .sign textarea { width: 100%; min-width: 0; box-sizing: border-box; }
 .sign label, .admin label { display: grid; gap: 4px; }
 .sign label > span, .field-label, .admin label > span { font-weight: 700; }
 .sign em { font-style: normal; font-weight: 400; color: var(--graphite); }
@@ -204,3 +207,12 @@ kbd {
 .counts li { align-items: baseline; }
 .count-n { font-family: var(--scrawl); font-size: 2.3rem; font-weight: 400; line-height: 1; color: var(--terracotta); min-width: 2.4ch; }
 .counts-note { font-size: 0.85rem; color: var(--graphite); margin-top: 8px; }
+
+/* ───────── stillframe ───────── */
+.stillframe .spindle-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.spindle.stillframe h2 { font-size: clamp(2.8rem, 1.4rem + 3.6vw, 4.6rem); }
+.stillframe-shot { margin: clamp(0px, 9vw, 120px) 6px 0; }
+.stillframe-shot img { width: 100%; height: auto; display: block; }
+@media (max-width: 820px) { .stillframe .spindle-grid { grid-template-columns: 1fr; } .stillframe-shot { margin-top: 8px; } }
+/* keep the Draw button clear of the bookmark tabs wherever the tabs show */
+@media (min-width: 901px) and (min-height: 501px) { .draw-dock { right: 54px; } }

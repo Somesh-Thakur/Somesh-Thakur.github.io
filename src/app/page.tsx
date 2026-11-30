@@ -27,6 +27,14 @@ const spindleFeatures = [
   "Playlists that sync across phone, PC and web",
 ];
 
+const stillframeFeatures = [
+  "Videos, GIFs, web pages and 8 animated scenes behind your icons",
+  "Unloads completely the moment a game goes fullscreen",
+  "See-through taskbar: clear, acrylic, blur or tinted",
+  "A different wallpaper on every screen, playlists and app rules",
+  "No admin rights, no ads, no accounts, no telemetry",
+];
+
 const toonreelFeatures = [
   "Write a skit, get a 1080×1920 reel",
   "Blocky 3D or flat 2D characters, lip-synced",
@@ -35,7 +43,7 @@ const toonreelFeatures = [
   "No subscription, no watermark",
 ];
 
-const tools = ["Godot 4", "GDScript", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
+const tools = ["Godot 4", "GDScript", "C++", "HLSL / Direct3D 11", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
 
 /** "The hard part" note under a project: what was actually difficult to build. */
 function HardPart({ children, href }: { children: React.ReactNode; href?: string | null }) {
@@ -64,11 +72,12 @@ export default async function Home() {
     { id: "workbench", label: "Workbench" },
     { id: "spindle", label: "Spindle" },
     { id: "toonreel", label: "ToonReel" },
+    { id: "stillframe", label: "Stillframe" },
     { id: "about", label: "About me" },
     ...(hasSupabase ? [{ id: "guestbook", label: "Guestbook" }] : []),
     { id: "contact", label: "Say hi" },
   ];
-  const contactPage = hasSupabase ? 9 : 8;
+  const contactPage = hasSupabase ? 10 : 9;
 
   return (
     <>
@@ -268,9 +277,54 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.6 smaller things ───────── */}
-        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+        {/* ───────── p.6 stillframe ───────── */}
+        <section className="page spindle stillframe" id="stillframe" aria-labelledby="stillframe-title">
           <span className="folio">p. 6</span>
+          <div className="spindle-grid">
+            <div>
+              <h2 id="stillframe-title" data-write>Stillframe</h2>
+              <p className="lede">
+                Live wallpapers for Windows 11 that step aside when you play. The part that stays running is a
+                small C++ player that draws scenes with Direct3D 11 and decodes video on the GPU, and it frees
+                all of it the moment a game goes fullscreen.
+              </p>
+              <ul className="checklist">
+                {stillframeFeatures.map((f, i) => (
+                  <li key={f}><Tick delay={i * 0.25} /><span>{f}</span></li>
+                ))}
+              </ul>
+              <p className="note stack-note">made with C++, Direct3D 11, HLSL and WinUI 3</p>
+              {stats.stillframeDownloads != null && stats.stillframeDownloads > 0 && (
+                <p className="game-stat"><strong>{fmtCount(stats.stillframeDownloads)}</strong> installer downloads from GitHub</p>
+              )}
+              <HardPart>
+                Spotting every kind of game. Exclusive fullscreen shows up through a Windows API, but borderless
+                games look like any other window, so the player also checks whether the window in front covers its
+                whole monitor. Then it releases the video decoders, textures and the Direct3D device, so a 1080p
+                video that costs about 6 to 8% of a CPU core drops to 0%.
+              </HardPart>
+              <div className="btns">
+                <InkButton href="https://someshthakur.tech/Stillframe/" fill seed={20} external>See Stillframe</InkButton>
+                <InkButton href="https://github.com/Somesh-Thakur/Stillframe" seed={21} external>Read the code</InkButton>
+              </div>
+            </div>
+            <figure className="shot stillframe-shot" style={{ ["--tilt" as string]: "1.6deg" }}>
+              <span className="tape tape-sm" />
+              <img
+                src="/work/stillframe.webp"
+                alt="Stillframe's Discover page: animated scenes called Aurora, Dusk ocean, Fireflies, Lava lamp, Liquid and Pulse ring"
+                width={1100}
+                height={706}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </section>
+
+        {/* ───────── p.7 smaller things ───────── */}
+        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+          <span className="folio">p. 7</span>
           <div className="drawer-head">
             <div>
               <h2 id="projects-title" data-write>Smaller things</h2>
@@ -309,9 +363,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.7 character sheet ───────── */}
+        {/* ───────── p.8 character sheet ───────── */}
         <section className="page sheet" id="about" aria-labelledby="about-title">
-          <span className="folio">p. 7</span>
+          <span className="folio">p. 8</span>
           <h2 id="about-title" data-write>About me: character sheet</h2>
           <div className="sheet-box">
             <Sketch
@@ -363,10 +417,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.8 guestbook (only when Supabase is connected) ───────── */}
+        {/* ───────── p.9 guestbook (only when Supabase is connected) ───────── */}
         {hasSupabase && (
           <section className="page guest" id="guestbook" aria-labelledby="guest-title">
-            <span className="folio">p. 8</span>
+            <span className="folio">p. 9</span>
             <h2 id="guest-title" data-write>Sign the guestbook</h2>
             <p className="lede">
               Leave a note, a doodle, or both. It sticks to this page for everyone to see. I read every

@@ -12,6 +12,7 @@ export type Stats = {
   contributions: number | null; // past 12 months, as on the GitHub profile
   publicRepos: number | null;
   stars: number | null;
+  stillframeDownloads: number | null; // installer downloads across every GitHub release
   itch: Record<string, GameStats>; // keyed by itch.io slug, e.g. "blood-oath"
 };
 
@@ -35,10 +36,14 @@ function ghHeaders(): HeadersInit {
 }
 
 async function github() {
-  const [user, repos] = await Promise.all([
+  const [user, repos, releases] = await Promise.all([
     getJson<{ public_repos: number }>(`https://api.github.com/users/${USER}`, { headers: ghHeaders() }),
     getJson<{ stargazers_count: number; fork: boolean }[]>(
       `https://api.github.com/users/${USER}/repos?per_page=100&type=owner`,
+      { headers: ghHeaders() },
+    ),
+    getJson<{ assets: { name: string; download_count: number }[] }[]>(
+      `https://api.github.com/repos/${USER}/Stillframe/releases?per_page=100`,
       { headers: ghHeaders() },
     ),
   ]);
@@ -56,6 +61,9 @@ async function github() {
   return {
     contributions,
     publicRepos: user?.public_repos ?? null,
+    stillframeDownloads: Array.isArray(releases)
+      ? releases.reduce((n, r) => n + r.assets.filter((a) => a.name.endsWith(".exe")).reduce((k, a) => k + a.download_count, 0), 0)
+      : null,
     stars: Array.isArray(repos) ? repos.filter((r) => !r.fork).reduce((n, r) => n + r.stargazers_count, 0) : null,
   };
 }
