@@ -6,6 +6,7 @@ import { Crumple } from "@/components/Crumple";
 import { Mark, Sketch } from "@/components/Sketch";
 import { Arrow, InkButton } from "@/components/Doodles";
 import { LoopClip } from "@/components/LoopClip";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { caseStudies, type CaseStudy, type DiagramLane } from "@/lib/caseStudies";
 import "../../page.css";
 import "./case.css";
@@ -90,6 +91,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <PencilTrail />
       <InkEngine />
       <Crumple />
+      <ThemeToggle solo />
       <main className="case">
         <section className="page case-head" aria-labelledby="case-title">
           <a className="note case-back" href="/#games">back to the sketchbook</a>

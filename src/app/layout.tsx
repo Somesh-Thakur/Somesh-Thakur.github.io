@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./extras.css";
+import "./theme.css";
 
 const title = "Somesh Thakur's sketchbook";
 const description =
@@ -24,11 +25,17 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#f3eee2" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3eee2" },
+    { media: "(prefers-color-scheme: dark)", color: "#1e1c19" },
+  ],
+};
 
 // Add `draw-ready` before first paint so lines start hidden and ink in.
 // Without JS, or with reduced motion, the sketchbook is already fully drawn.
-const boot = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('draw-ready')}catch(e){}`;
+// Also pick the theme before first paint (saved choice, else the system setting) so there's no flash.
+const boot = `try{var d=document.documentElement,t=null;try{t=localStorage.getItem('sketchbook-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('draw-ready')}catch(e){}`;
 
 const person = {
   "@context": "https://schema.org",

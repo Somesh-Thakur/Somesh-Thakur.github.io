@@ -7,7 +7,7 @@ import { penDown, penMove, penUp } from "@/lib/sound";
 type Stroke = { color: string; pts: number[] }; // x,y pairs in page coordinates
 
 const COLORS = [
-  { name: "Ink", value: "#1f1b17" },
+  { name: "Ink", value: "ink" }, // follows the theme: dark ink by day, chalk by night
   { name: "Terracotta", value: "#c8683a" },
   { name: "Olive", value: "#7d8840" },
   { name: "Mustard", value: "#d4a537" },
@@ -43,7 +43,9 @@ export function DrawMode() {
     const ctx = canvas.getContext("2d")!;
     const dpr = Math.min(2, devicePixelRatio || 1);
 
+    let ink = "#1f1b17";
     const redraw = () => {
+      ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#1f1b17";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, innerWidth, innerHeight);
       ctx.lineCap = "round";
@@ -51,7 +53,7 @@ export function DrawMode() {
       ctx.lineWidth = 2.6;
       for (const s of strokes.current) {
         if (s.pts.length < 4) continue;
-        ctx.strokeStyle = s.color;
+        ctx.strokeStyle = s.color === "ink" ? ink : s.color;
         ctx.beginPath();
         ctx.moveTo(s.pts[0] - scrollX, s.pts[1] - scrollY);
         for (let i = 2; i < s.pts.length; i += 2) ctx.lineTo(s.pts[i] - scrollX, s.pts[i + 1] - scrollY);
@@ -100,11 +102,13 @@ export function DrawMode() {
       redraw();
     };
     addEventListener("sketchbook:clear-drawing", clear);
+    addEventListener("sketchbook:theme", redraw);
 
     return () => {
       removeEventListener("resize", resize);
       removeEventListener("scroll", redraw);
       removeEventListener("sketchbook:clear-drawing", clear);
+      removeEventListener("sketchbook:theme", redraw);
       canvas.removeEventListener("pointerdown", down);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerup", up);
@@ -124,7 +128,7 @@ export function DrawMode() {
                 key={c.value}
                 type="button"
                 className="swatch"
-                style={{ background: c.value }}
+                style={{ background: c.value === "ink" ? "linear-gradient(135deg, #1f1b17 50%, #efe7d6 50%)" : c.value }}
                 aria-label={`${c.name} pencil`}
                 aria-pressed={color === c.value}
                 onClick={() => setColor(c.value)}

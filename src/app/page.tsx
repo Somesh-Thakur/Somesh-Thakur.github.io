@@ -9,6 +9,7 @@ import { GamePlayer } from "@/components/GamePlayer";
 import { LoopClip } from "@/components/LoopClip";
 import { BookmarkTabs } from "@/components/BookmarkTabs";
 import { DrawMode } from "@/components/DrawMode";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Achievements, AchievementCount, SoundToggle } from "@/components/Achievements";
 import { Guestbook, VisitorCount } from "@/components/Guestbook";
 import { games, moreProjects, socials } from "@/lib/content";
@@ -88,6 +89,7 @@ export default async function Home() {
       <BookmarkTabs tabs={tabs} extra={[{ label: "Resume (PDF)", href: "/Somesh-Thakur-Resume.pdf" }]} />
       <DrawMode />
       <SoundToggle />
+      <ThemeToggle />
       <Achievements />
 
       <main>

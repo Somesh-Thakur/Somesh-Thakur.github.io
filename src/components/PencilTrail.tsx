@@ -61,6 +61,14 @@ export function PencilTrail() {
     addEventListener("blur", onLeave);
     addEventListener("scroll", onScroll, { passive: true });
 
+    // graphite on day paper, chalk on night paper
+    let trail = "60, 54, 48";
+    const readTheme = () => {
+      trail = document.documentElement.dataset.theme === "dark" ? "226, 218, 200" : "60, 54, 48";
+    };
+    readTheme();
+    addEventListener("sketchbook:theme", readTheme);
+
     let id = 0;
     const loop = () => {
       const now = performance.now();
@@ -80,7 +88,7 @@ export function PencilTrail() {
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i];
         const life = 1 - (now - b.t) / LIFE;
-        ctx.strokeStyle = `rgba(60, 54, 48, ${0.32 * life})`;
+        ctx.strokeStyle = `rgba(${trail}, ${0.32 * life})`;
         ctx.lineWidth = 1.1 + life * 0.7;
         ctx.beginPath();
         ctx.moveTo(a.x + (i % 3 ? 0.3 : -0.3), a.y);
@@ -100,6 +108,7 @@ export function PencilTrail() {
       removeEventListener("pointerup", onUp);
       document.removeEventListener("pointerleave", onLeave);
       removeEventListener("blur", onLeave);
+      removeEventListener("sketchbook:theme", readTheme);
       removeEventListener("scroll", onScroll);
     };
   }, []);

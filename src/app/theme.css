@@ -1,0 +1,71 @@
+/* ───────── night mode ─────────
+   The page turns into a dark sketchbook with cream, chalk-like ink. Things stuck onto the
+   page (sticky notes, photos, tabs, the floating buttons, form slips) stay real paper with
+   dark ink, the way they would on a black notebook. The boot script in layout.tsx sets
+   data-theme before the first paint, from the visitor's choice or their system setting. */
+
+html[data-theme="dark"] {
+  --paper: #1e1c19;
+  --paper-deep: #161411;
+  --ink: #efe7d6;
+  --ink-rgb: 239 231 214;
+  --graphite: #b5ac9b;
+  --mustard: #e3b44e;
+  --olive: #b4be6e;
+  --terracotta: #ec8c5e;
+  --tape: rgba(227, 180, 78, 0.55);
+  --shade-rgb: 0 0 0;
+  --rule: rgb(var(--ink-rgb) / 0.07);
+  --edge-a: #2d2a25;
+  --edge-b: #12100e;
+  --sb-track: #25221e;
+  --sb-thumb: #8f8778;
+  --err: #f39776;
+  --ok: #c7d185;
+  --gold: #e3b44e;
+  color-scheme: dark;
+}
+
+/* real paper on a dark page: keep it light and give it its own dark ink */
+html[data-theme="dark"] :is(
+  .fab, .draw-tools, .tabs a, .sticky, .shot, .game-art, .card, .inventory li, .toast,
+  .player-btn, .jump-btn, .jump-list, .bug, .pad canvas,
+  .sign input:not([type="radio"]):not(.trap), .sign textarea, .admin input[type="email"]
+) {
+  --ink: #1f1b17;
+  --ink-rgb: 31 27 23;
+  --graphite: #5f5a52;
+  --mustard: #d4a537;
+  --olive: #8f9a4e;
+  --terracotta: #c8683a;
+  --err: #a3401b;
+  --ok: #55602a;
+  --gold: #a37a14;
+  color: var(--ink);
+}
+html[data-theme="dark"] .bug { background: #f4efe2; }
+
+/* the avatar's own paper melted into the light page with multiply; on dark paper
+   that would black it out, so it sits on the page as a soft cut-out instead */
+html[data-theme="dark"] .hello-portrait img {
+  mix-blend-mode: normal;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 45.5%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 44%, transparent 45.5%);
+}
+
+/* the filled button keeps dark ink on its mustard scribble */
+html[data-theme="dark"] .btn-fill > span { color: #1f1b17; }
+
+/* the paper grain was tuned for light paper; lighten it a touch so the page isn't flat */
+html[data-theme="dark"] body { background-blend-mode: soft-light, normal; }
+
+/* links: the light-mode ink underline is fine, but give the hover a warmer chalk */
+html[data-theme="dark"] ::selection { background: rgba(227, 180, 78, 0.4); color: #fff; }
+
+/* the theme switch itself: day shows a sun, night a moon */
+.fab-theme { left: 196px; bottom: 18px; }
+.fab-theme.solo { left: 50px; }
+@media (max-width: 720px) {
+  .fab-theme { left: 62px; bottom: 12px; }
+  .fab-theme.solo { left: 12px; }
+}

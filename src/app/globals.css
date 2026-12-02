@@ -34,7 +34,16 @@
   --olive: #8f9a4e;
   --terracotta: #c8683a;
   --tape: rgba(212, 165, 55, 0.5);
-  --rule: rgba(31, 27, 23, 0.075);
+  --ink-rgb: 31 27 23;        /* lines, dots and hard "ink" shadows */
+  --shade-rgb: 60 45 20;      /* soft shadows under paper */
+  --rule: rgb(var(--ink-rgb) / 0.075);
+  --edge-a: #fbf8f0;          /* stacked page edges on the right */
+  --edge-b: #dcd3bf;
+  --sb-track: #e4dccb;        /* scrollbar */
+  --sb-thumb: #4a4239;
+  --err: #a3401b;
+  --ok: #55602a;
+  --gold: #a37a14;
 
   --hand: "Shantell Sans Variable", "Comic Neue", system-ui, sans-serif;
   --scrawl: "Nanum Pen Script", "Shantell Sans Variable", cursive;
@@ -56,7 +65,7 @@ body {
   /* dot grid + paper grain */
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 1px 1px, rgba(31, 27, 23, 0.16) 1px, transparent 1.3px);
+    radial-gradient(circle at 1px 1px, rgb(var(--ink-rgb) / 0.16) 1px, transparent 1.3px);
   background-size: 220px 220px, 26px 26px;
   font-family: var(--hand);
   font-variation-settings: "INFM" 0, "BNCE" 0;
@@ -92,13 +101,13 @@ html.draw-ready [data-appear] { opacity: 0; filter: blur(6px); transform: scale(
 .binding {
   position: fixed; inset: 0 auto 0 0; width: 34px; z-index: 5; pointer-events: none;
   background:
-    radial-gradient(circle at 21px 50%, var(--paper-deep) 5px, rgba(31, 27, 23, 0.55) 5.5px, rgba(31,27,23,.55) 6.5px, transparent 7px) 0 0 / 34px 30px repeat-y,
-    linear-gradient(90deg, rgba(31, 27, 23, 0.06), transparent);
-  border-right: 1px dashed rgba(31, 27, 23, 0.18);
+    radial-gradient(circle at 21px 50%, var(--paper-deep) 5px, rgb(var(--ink-rgb) / 0.55) 5.5px, rgb(var(--ink-rgb) / 0.55) 6.5px, transparent 7px) 0 0 / 34px 30px repeat-y,
+    linear-gradient(90deg, rgb(var(--ink-rgb) / 0.06), transparent);
+  border-right: 1px dashed rgb(var(--ink-rgb) / 0.18);
 }
 .binding::after {
   content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 9px 4px at 10px 50%, transparent 5px, rgba(31,27,23,.7) 5.5px, rgba(31,27,23,.7) 6.6px, transparent 7.2px) 0 0 / 34px 30px repeat-y;
+  background: radial-gradient(ellipse 9px 4px at 10px 50%, transparent 5px, rgb(var(--ink-rgb) / 0.7) 5.5px, rgb(var(--ink-rgb) / 0.7) 6.6px, transparent 7.2px) 0 0 / 34px 30px repeat-y;
 }
 @media (max-width: 720px) { .binding { display: none; } }
 
@@ -111,18 +120,18 @@ html.pencil-cursor, html.pencil-cursor * { cursor: none !important; }
   width: 52px; height: 52px; margin-top: -52px; /* puts the tip (bottom-left) on the pointer */
   transform-origin: 0 52px; opacity: 0; transition: opacity 0.2s;
   will-change: transform;
-  filter: drop-shadow(3px 4px 2px rgba(31, 27, 23, 0.18));
+  filter: drop-shadow(3px 4px 2px rgb(var(--ink-rgb) / 0.18));
 }
 .pencil svg { overflow: visible; }
 
 /* crumpled-button paper */
 .paper-ball {
   position: absolute; width: 72px; height: 72px; z-index: 45; pointer-events: none; opacity: 0;
-  filter: drop-shadow(2px 4px 2px rgba(31, 27, 23, 0.2));
+  filter: drop-shadow(2px 4px 2px rgb(var(--ink-rgb) / 0.2));
 }
 .paper-fleck {
   position: absolute; width: 7px; height: 6px; z-index: 45; pointer-events: none;
-  border: 1px solid rgba(31, 27, 23, 0.6);
+  border: 1px solid rgb(var(--ink-rgb) / 0.6);
   clip-path: polygon(0 0, 100% 20%, 70% 100%);
 }
 
@@ -141,7 +150,7 @@ main { position: relative; }
 .page + .page::before {
   /* perforated tear line between pages */
   content: ""; position: absolute; top: 0; left: calc(var(--gutter) + 34px); right: var(--gutter);
-  border-top: 2px dashed rgba(31, 27, 23, 0.16);
+  border-top: 2px dashed rgb(var(--ink-rgb) / 0.16);
 }
 @media (max-width: 720px) { .page + .page::before { left: var(--gutter); } }
 
@@ -188,7 +197,7 @@ p { margin: 0 0 1em; max-width: 60ch; }
 /* ───────── tape ───────── */
 .tape {
   position: absolute; width: 96px; height: 28px; background: var(--tape);
-  box-shadow: 0 1px 2px rgba(31, 27, 23, 0.12);
+  box-shadow: 0 1px 2px rgb(var(--ink-rgb) / 0.12);
   clip-path: polygon(0 8%, 4% 0, 96% 4%, 100% 0, 98% 30%, 100% 62%, 97% 100%, 3% 96%, 0 100%, 2% 66%, 0 34%);
   z-index: 3;
 }
