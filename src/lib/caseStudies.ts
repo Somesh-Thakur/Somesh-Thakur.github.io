@@ -13,9 +13,9 @@ export type CaseStudy = {
   headline: string;
   summary: string;
   role: string;
+  when: string;
   stack: string;
   facts: { n: string; label: string }[];
-  itchSlug?: string; // adds a live "views on itch.io" fact when the key is set
   media:
     | { kind: "video"; src: string; poster: string; alt: string; w: number; h: number }
     | { kind: "image"; src: string; alt: string; w: number; h: number };
@@ -36,8 +36,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Blood Oath is a 2.5D weapons fighting game that runs in the browser. Anyone at a party can scan a QR code and use their phone as the controller, and two players on different continents can fight online without the lag you'd expect.",
     role: "Solo: design, code, art direction, netcode",
+    when: "Nov 2026, released on itch.io on 4 Nov",
     stack: "TypeScript, three.js, WebRTC (PeerJS), WebSocket, Vite, Cloudflare Pages",
-    itchSlug: "blood-oath",
     facts: [
       { n: "60 Hz", label: "deterministic simulation, the same on every machine" },
       { n: "10", label: "frames of rollback before the game waits for the other player" },
@@ -123,6 +123,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "Spindle is my own music player. It plays full songs with live lyrics (with a Hinglish switch), has a karaoke mode, and keeps your library and playlists the same on your phone, in a browser and in a Windows app.",
     role: "Solo: product, design, front end, back end, desktop app",
+    when: "Started in Oct 2026, still updated every week",
     stack: "React 18, TypeScript, Vite, Supabase (Postgres, Auth, Realtime), Tauri 2 (Rust), service worker",
     facts: [
       { n: "3", label: "platforms from one codebase: phone, web, Windows" },
@@ -186,6 +187,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "ToonReel is a free, open-source skill for AI coding agents. You write a skit as a JSON file, and it produces a 1080×1920 cartoon reel with voices, lip-sync, captions and sound. I built it to make Instagram reels for a real-estate business in Pune.",
     role: "Solo: pipeline, renderer, characters, web studio",
+    when: "Nov 2026",
     stack: "Remotion (React), three.js, Python, Edge neural voices / Kokoro, faster-whisper, ffmpeg",
     facts: [
       { n: "11", label: "finished reels made with it for a real business" },

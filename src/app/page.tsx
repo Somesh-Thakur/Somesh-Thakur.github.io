@@ -3,7 +3,7 @@ import { PencilTrail } from "@/components/PencilTrail";
 import { Crumple } from "@/components/Crumple";
 import { Mark, Sketch } from "@/components/Sketch";
 import {
-  Arrow, BloodOathSketch, BoomtownSketch, Icon, InkButton, RecordSketch, ReelSketch, Sparkle, Squiggle, Tick,
+  Arrow, BoomtownSketch, Icon, InkButton, RecordSketch, ReelSketch, Sparkle, Squiggle, Tick,
 } from "@/components/Doodles";
 import { GamePlayer } from "@/components/GamePlayer";
 import { LoopClip } from "@/components/LoopClip";
@@ -84,7 +84,7 @@ export default async function Home() {
       <PencilTrail />
       <InkEngine />
       <Crumple />
-      <BookmarkTabs tabs={tabs} />
+      <BookmarkTabs tabs={tabs} extra={[{ label: "Resume (PDF)", href: "/Somesh-Thakur-Resume.pdf" }]} />
       <DrawMode />
       <SoundToggle />
       <Achievements />
@@ -95,19 +95,19 @@ export default async function Home() {
           <span className="folio">p. 1</span>
           <div className="hello-grid">
             <div className="hello-copy">
-              <p className="note hello-kicker" data-write="load" data-delay="0.2">property of Somesh</p>
+              <p className="note hello-kicker" data-write="load" data-delay="0.1">property of Somesh</p>
               <h1 id="hello-title" className="hello-title">
-                <span data-write="load" data-delay="0.5">Hi, I&apos;m</span>{" "}
-                <span className="hello-name" data-write="load" data-delay="1.0">
-                  <Mark kind="underline" color="var(--terracotta)" delay={1.7} seed={8}>Somesh.</Mark>
+                <span>Hi, I&apos;m</span>{" "}
+                <span className="hello-name">
+                  <Mark kind="underline" color="var(--terracotta)" delay={0.3} seed={8}>Somesh.</Mark>
                 </span>
               </h1>
-              <p className="lede hello-lede" data-appear="load" data-delay="1.6">
+              <p className="lede hello-lede">
                 I make games, like a browser fighting game where your phone is the controller, and the
                 tools I wish existed, from a music player to live wallpapers that step aside when you
                 play. First-year CSE (Gaming Tech) student at SRM KTR.
               </p>
-              <div className="btns" data-appear="load" data-delay="2.0">
+              <div className="btns hello-btns">
                 <InkButton href="#games" fill seed={3}>Play my games</InkButton>
                 <InkButton href="/Somesh-Thakur-Resume.pdf" seed={6} external>Resume (PDF)</InkButton>
               </div>
@@ -125,13 +125,13 @@ export default async function Home() {
               />
               <figcaption className="note hello-caption">
                 <Arrow d="curl" className="hello-arrow" />
-                <span data-write="load" data-delay="2.2">me, probably debugging</span>
+                <span data-write="load" data-delay="0.6">me, probably debugging</span>
               </figcaption>
             </figure>
           </div>
           <a href="#games" className="turn note">
             <span>turn the page</span>
-            <Arrow d="down" className="turn-arrow" delay={2.4} />
+            <Arrow d="down" className="turn-arrow" delay={0.8} />
           </a>
         </section>
 
@@ -144,43 +144,39 @@ export default async function Home() {
           </p>
           <div className="game-list">
             {games.map((g, i) => {
-              const it = stats.itch[g.href.split("/").pop()!];
               return (
                 <article key={g.id} className={`game game-${i}`}>
                   <div className="game-side">
                     <div className="game-art">
                       <span className="tape" style={{ top: -12, left: i ? "auto" : 24, right: i ? 24 : "auto", transform: `rotate(${i ? 5 : -6}deg)` }} />
                       <GamePlayer uploadId={g.uploadId} title={g.title} href={g.href} note={g.playNote} label={g.playLabel}>
-                        {g.id === "blood-oath" ? <BloodOathSketch /> : <BoomtownSketch />}
+                        {g.clip ? (
+                          <div className="art-clip">
+                            <LoopClip src={g.clip.src} poster={g.clip.poster} label={`${g.title} gameplay: two fighters trading weapon strikes`} />
+                          </div>
+                        ) : (
+                          <BoomtownSketch />
+                        )}
                       </GamePlayer>
                     </div>
-                    {g.clip ? (
-                      <figure className="shot clip" style={{ ["--tilt" as string]: "-1.2deg" }}>
-                        <span className="tape tape-sm" />
-                        <LoopClip src={g.clip.src} poster={g.clip.poster} label={`${g.title} gameplay: two fighters trading weapon strikes`} />
-                      </figure>
-                    ) : (
-                      <div className="shots">
-                        {g.shots.map((s, k) => (
-                          <figure key={s} className="shot" style={{ ["--tilt" as string]: `${(k ? 3 : -2.5) * (i ? -1 : 1)}deg` }}>
-                            <span className="tape tape-sm" />
-                            <img src={s} alt={`${g.title} screenshot ${k + 1}`} width={347} height={195} loading="lazy" decoding="async" />
-                          </figure>
-                        ))}
-                      </div>
-                    )}
+                    <div className="shots">
+                      {g.shots.map((s, k) => (
+                        <figure key={s} className="shot" style={{ ["--tilt" as string]: `${(k ? 3 : -2.5) * (i ? -1 : 1)}deg` }}>
+                          <span className="tape tape-sm" />
+                          <img src={s} alt={`${g.title} screenshot ${k + 1}`} width={347} height={195} loading="lazy" decoding="async" />
+                        </figure>
+                      ))}
+                    </div>
                   </div>
                   <div className="game-copy">
                     <h3 data-write>{g.title}</h3>
+                    <p className="made">{g.made}</p>
                     <p>{g.line}</p>
                     <ul className="tags" aria-label="Tags">
                       {g.tags.map((t, k) => (
                         <li key={t}><Mark kind="circle" color={["var(--olive)", "var(--mustard)", "var(--terracotta)"][k % 3]} seed={k + i * 5} delay={0.3 + k * 0.2}>{t}</Mark></li>
                       ))}
                     </ul>
-                    {it && it.views > 0 && (
-                      <p className="game-stat"><strong>{fmtCount(it.views)}</strong> views on itch.io</p>
-                    )}
                     {g.built && <HardPart href={g.caseStudy}>{g.built}</HardPart>}
                     <InkButton href={g.href} fill seed={10 + i} external>Play on itch.io</InkButton>
                   </div>
@@ -196,6 +192,7 @@ export default async function Home() {
           <div className="spindle-grid">
             <div>
               <h2 id="spindle-title" data-write>Spindle</h2>
+              <p className="made">Solo project. Started in Oct 2026 and still updated every week.</p>
               <p className="lede">
                 I built Spindle because I wanted a music player that works my way. It runs on your phone,
                 your PC and the web, and your songs, lyrics and playlists follow you everywhere.
@@ -226,6 +223,7 @@ export default async function Home() {
             <ReelSketch />
             <div>
               <h2 id="toonreel-title" data-write>ToonReel</h2>
+              <p className="made">Solo project. Built in Nov 2026.</p>
               <p className="lede">
                 Write a skit, get a cartoon reel. ToonReel is a free, open-source skill for AI agents like
                 Claude Code that turns a script into a lip-synced 3D or 2D cartoon for Instagram Reels,
@@ -255,6 +253,7 @@ export default async function Home() {
           <div className="spindle-grid">
             <div>
               <h2 id="stillframe-title" data-write>Stillframe</h2>
+              <p className="made">Solo project. Released on 29 Nov 2026.</p>
               <p className="lede">
                 Live wallpapers for Windows 11 that step aside when you play. The part that stays running is a
                 small C++ player that draws scenes with Direct3D 11 and decodes video on the GPU, and it frees
@@ -266,9 +265,6 @@ export default async function Home() {
                 ))}
               </ul>
               <p className="note stack-note">made with C++, Direct3D 11, HLSL and WinUI 3</p>
-              {stats.stillframeDownloads != null && stats.stillframeDownloads > 0 && (
-                <p className="game-stat"><strong>{fmtCount(stats.stillframeDownloads)}</strong> installer downloads from GitHub</p>
-              )}
               <HardPart>
                 Spotting every kind of game. Exclusive fullscreen shows up through a Windows API, but borderless
                 games look like any other window, so the player also checks whether the window in front covers its
@@ -407,8 +403,9 @@ export default async function Home() {
           <span className="folio">p. {contactPage}</span>
           <h2 id="contact-title" data-write>Come say hi</h2>
           <p className="lede">
-            Playtesting, collabs, internships, or just a game you think I&apos;d like. Pick a door, or grab
-            my <a href="/Somesh-Thakur-Resume.pdf" target="_blank" rel="noopener noreferrer">resume (PDF)</a>.
+            I&apos;m looking for game development internships, and I&apos;m always up for playtesting
+            and collabs. Pick a door, or grab my{" "}
+            <a href="/Somesh-Thakur-Resume.pdf" target="_blank" rel="noopener noreferrer">resume (PDF)</a>.
           </p>
           <ul className="doors">
             {socials.map((s, i) => (

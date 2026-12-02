@@ -206,3 +206,28 @@ kbd {
 @media (max-width: 820px) { .stillframe .spindle-grid { grid-template-columns: 1fr; } .stillframe-shot { margin-top: 8px; } }
 /* keep the Draw button clear of the bookmark tabs wherever the tabs show */
 @media (min-width: 901px) and (min-height: 501px) { .draw-dock { right: 54px; } }
+
+/* ───────── role and dates under each project ───────── */
+.made { font-size: 0.92rem; color: var(--graphite); margin: -0.2em 0 0.8em; }
+.spindle .made { margin-top: -0.4em; }
+
+/* Blood Oath leads with real footage instead of a sketch */
+.art-clip { background: #2b2420; }
+.art-clip .loop-clip { display: block; }
+
+/* ───────── phone "jump to" menu (the side tabs are hidden on small screens) ───────── */
+.jump { display: none; }
+@media (max-width: 900px), (max-height: 500px) {
+  .jump { display: block; position: fixed; top: 12px; right: 12px; z-index: 40; }
+}
+.jump-btn {
+  font: inherit; font-weight: 700; font-size: 0.9rem; color: var(--ink); background: #fbf9f2; cursor: pointer;
+  padding: 7px 12px; border: 2px solid var(--ink); border-radius: 12px 4px 12px 4px; box-shadow: 2px 3px 0 var(--ink);
+}
+.jump-btn[aria-expanded="true"] { background: var(--mustard); }
+.jump-list {
+  list-style: none; margin: 8px 0 0; padding: 8px; display: grid; gap: 2px; min-width: 190px;
+  background: #fbf9f2; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 3px 4px 0 var(--ink);
+}
+.jump-list a { display: block; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-weight: 700; }
+.jump-list a:hover, .jump-list a:focus-visible, .jump-list a[aria-current="true"] { background: rgba(212, 165, 55, 0.3); }

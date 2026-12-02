@@ -46,9 +46,11 @@ main p a:hover, .card-links a:hover { text-decoration-color: var(--terracotta); 
 .turn-arrow { width: 40px; }
 
 @media (max-width: 820px) {
-  .hello-grid { grid-template-columns: 1fr; }
-  .hello-portrait { order: -1; max-width: 300px; margin: 0 auto; }
-  .hello-caption { left: auto; right: -14%; bottom: -4%; font-size: 1.5rem; }
+  /* name and intro first on phones; the portrait follows, smaller */
+  .hello { min-height: 0; justify-content: flex-start; padding-top: clamp(20px, 6vh, 48px); }
+  .hello-grid { grid-template-columns: 1fr; gap: 12px; }
+  .hello-portrait { max-width: 220px; margin: 8px auto 0; }
+  .hello-caption { left: auto; right: -30%; bottom: 6%; font-size: 1.4rem; }
   .hello-arrow { display: none; }
 }
 

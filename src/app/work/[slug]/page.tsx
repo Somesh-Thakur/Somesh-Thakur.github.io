@@ -7,7 +7,6 @@ import { Mark, Sketch } from "@/components/Sketch";
 import { Arrow, InkButton } from "@/components/Doodles";
 import { LoopClip } from "@/components/LoopClip";
 import { caseStudies, type CaseStudy, type DiagramLane } from "@/lib/caseStudies";
-import { fmtCount, getStats } from "@/lib/stats";
 import "../../page.css";
 import "./case.css";
 
@@ -82,9 +81,7 @@ function Bug({ b, n }: { b: NonNullable<CaseStudy["bug2"]>; n: number }) {
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const c = find((await params).slug);
   if (!c) notFound();
-  const stats = c.itchSlug ? await getStats() : null;
-  const it = c.itchSlug ? stats?.itch[c.itchSlug] : undefined;
-  const facts = it && it.views > 0 ? [{ n: fmtCount(it.views), label: "views on itch.io" }, ...c.facts] : c.facts;
+  const facts = c.facts;
   const others = caseStudies.filter((o) => o.slug !== c.slug);
 
   return (
@@ -104,6 +101,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <p className="lede">{c.summary}</p>
           <dl className="case-meta">
             <div><dt>My role</dt><dd>{c.role}</dd></div>
+            <div><dt>When</dt><dd>{c.when}</dd></div>
             <div><dt>Built with</dt><dd>{c.stack}</dd></div>
           </dl>
 

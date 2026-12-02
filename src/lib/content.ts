@@ -19,6 +19,7 @@ export const games = [
     uploadId: 20277447,
     shots: ["/games/blood-oath-1.jpg", "/games/blood-oath-2.jpg"],
     clip: { src: "/work/blood-oath-loop.mp4", poster: "/work/blood-oath-poster.jpg" },
+    made: "Solo project. Released on itch.io on 4 Nov 2026.",
     playLabel: "Insert coin: fight here",
     playNote: "grab your friends' phones first, they're the controllers",
     built:
@@ -34,6 +35,7 @@ export const games = [
     uploadId: 20365245,
     shots: ["/games/boomtown-1.jpg", "/games/boomtown-2.jpg"],
     clip: null,
+    made: "Solo project. Released on itch.io on 7 Nov 2026.",
     playLabel: "Roll the dice: play here",
     playNote: "it's multiplayer, so bring friends",
     built: null,
