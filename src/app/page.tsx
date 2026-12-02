@@ -11,7 +11,7 @@ import { BookmarkTabs } from "@/components/BookmarkTabs";
 import { DrawMode } from "@/components/DrawMode";
 import { Achievements, AchievementCount, SoundToggle } from "@/components/Achievements";
 import { Guestbook, VisitorCount } from "@/components/Guestbook";
-import { games, moreProjects, socials, workbench } from "@/lib/content";
+import { games, moreProjects, socials } from "@/lib/content";
 import { getActivity } from "@/lib/github";
 import { fmtCount, getStats } from "@/lib/stats";
 import { hasSupabase } from "@/lib/supabase";
@@ -63,13 +63,11 @@ export default async function Home() {
     stats.contributions != null && { n: stats.contributions, label: "GitHub contributions in the past year" },
     itchViews > 0 && { n: itchViews, label: "views of my games on itch.io" },
     stats.publicRepos != null && { n: stats.publicRepos, label: "public repos" },
-    { n: games.length + workbench.length, label: "games released or in development" },
     stats.stars != null && stats.stars > 0 && { n: stats.stars, label: "stars on GitHub" },
   ].filter(Boolean) as { n: number; label: string }[];
 
   const tabs = [
     { id: "games", label: "Games" },
-    { id: "workbench", label: "Workbench" },
     { id: "spindle", label: "Spindle" },
     { id: "toonreel", label: "ToonReel" },
     { id: "stillframe", label: "Stillframe" },
@@ -77,7 +75,7 @@ export default async function Home() {
     ...(hasSupabase ? [{ id: "guestbook", label: "Guestbook" }] : []),
     { id: "contact", label: "Say hi" },
   ];
-  const contactPage = hasSupabase ? 10 : 9;
+  const contactPage = hasSupabase ? 9 : 8;
 
   return (
     <>
@@ -105,9 +103,9 @@ export default async function Home() {
                 </span>
               </h1>
               <p className="lede hello-lede" data-appear="load" data-delay="1.6">
-                I make games: a browser fighting game where your phone is the controller, an online
-                shooter in Godot with real netcode, and my own game engine. First-year CSE (Gaming
-                Tech) student at SRM KTR.
+                I make games, like a browser fighting game where your phone is the controller, and the
+                tools I wish existed, from a music player to live wallpapers that step aside when you
+                play. First-year CSE (Gaming Tech) student at SRM KTR.
               </p>
               <div className="btns" data-appear="load" data-delay="2.0">
                 <InkButton href="#games" fill seed={3}>Play my games</InkButton>
@@ -192,35 +190,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.3 workbench: bigger games in development ───────── */}
-        <section className="page workbench" id="workbench" aria-labelledby="workbench-title">
-          <span className="folio">p. 3</span>
-          <h2 id="workbench-title" data-write>On the workbench</h2>
-          <p className="lede workbench-intro">
-            Bigger games I&apos;m building in Godot and in my own engine. They&apos;re still in development,
-            so the code is private for now. Ask me and I&apos;ll show you.
-          </p>
-          <div className="bench">
-            {workbench.map((w, i) => (
-              <article key={w.id} className="bench-item">
-                <figure className="shot bench-shot" style={{ ["--tilt" as string]: `${i % 2 ? 1.6 : -1.8}deg` }}>
-                  <span className="tape tape-sm" />
-                  <img src={w.shot} alt={w.alt} width={960} height={540} loading="lazy" decoding="async" />
-                </figure>
-                <div className="bench-copy">
-                  <h3>{w.title}</h3>
-                  <p className="card-stack">{w.engine}</p>
-                  <p>{w.what}</p>
-                  <HardPart>{w.hard}</HardPart>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* ───────── p.4 spindle ───────── */}
+        {/* ───────── p.3 spindle ───────── */}
         <section className="page spindle" id="spindle" aria-labelledby="spindle-title">
-          <span className="folio">p. 4</span>
+          <span className="folio">p. 3</span>
           <div className="spindle-grid">
             <div>
               <h2 id="spindle-title" data-write>Spindle</h2>
@@ -247,9 +219,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.5 toonreel ───────── */}
+        {/* ───────── p.4 toonreel ───────── */}
         <section className="page spindle toonreel" id="toonreel" aria-labelledby="toonreel-title">
-          <span className="folio">p. 5</span>
+          <span className="folio">p. 4</span>
           <div className="spindle-grid">
             <ReelSketch />
             <div>
@@ -277,9 +249,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.6 stillframe ───────── */}
+        {/* ───────── p.5 stillframe ───────── */}
         <section className="page spindle stillframe" id="stillframe" aria-labelledby="stillframe-title">
-          <span className="folio">p. 6</span>
+          <span className="folio">p. 5</span>
           <div className="spindle-grid">
             <div>
               <h2 id="stillframe-title" data-write>Stillframe</h2>
@@ -322,9 +294,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.7 smaller things ───────── */}
+        {/* ───────── p.6 smaller things ───────── */}
         <section className="page drawer" id="projects" aria-labelledby="projects-title">
-          <span className="folio">p. 7</span>
+          <span className="folio">p. 6</span>
           <div className="drawer-head">
             <div>
               <h2 id="projects-title" data-write>Smaller things</h2>
@@ -363,9 +335,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.8 character sheet ───────── */}
+        {/* ───────── p.7 character sheet ───────── */}
         <section className="page sheet" id="about" aria-labelledby="about-title">
-          <span className="folio">p. 8</span>
+          <span className="folio">p. 7</span>
           <h2 id="about-title" data-write>About me: character sheet</h2>
           <div className="sheet-box">
             <Sketch
@@ -390,8 +362,8 @@ export default async function Home() {
                 <p>SRM Institute of Science and Technology, Kattankulathur. B.Tech CSE with a specialisation in Gaming Technology.</p>
                 <h3>Usually found</h3>
                 <p>
-                  Making games for game night, and the hard parts underneath them: netcode, physics,
-                  shaders and engines. When I need a tool that doesn&apos;t exist, I build that too.
+                  Making games for game night, and the hard parts underneath them: netcode, rendering
+                  and shaders. When I need a tool that doesn&apos;t exist, I build that too.
                 </p>
               </div>
               <div>
@@ -417,10 +389,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.9 guestbook (only when Supabase is connected) ───────── */}
+        {/* ───────── p.8 guestbook (only when Supabase is connected) ───────── */}
         {hasSupabase && (
           <section className="page guest" id="guestbook" aria-labelledby="guest-title">
-            <span className="folio">p. 9</span>
+            <span className="folio">p. 8</span>
             <h2 id="guest-title" data-write>Sign the guestbook</h2>
             <p className="lede">
               Leave a note, a doodle, or both. It sticks to this page for everyone to see. I read every

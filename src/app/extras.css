@@ -179,7 +179,7 @@ kbd {
   .tabs a, .fab { transition: none; }
 }
 
-/* ───────── review fixes: build notes, workbench, smaller things, real counts ───────── */
+/* ───────── review fixes: build notes, smaller things, real counts ───────── */
 .hard-part { margin: 1.1em 0 1.4em; padding: 2px 0 2px 16px; border-left: 3px solid var(--mustard); max-width: 62ch; }
 .hard-part p { margin: 0 0 6px; }
 .hard-kicker { font-size: 1.55rem; line-height: 1; color: var(--terracotta); margin-bottom: 4px !important; }
@@ -189,16 +189,6 @@ kbd {
 
 .shot.clip { padding-bottom: 12px; }
 .loop-clip { display: block; width: 100%; height: auto; aspect-ratio: 720 / 406; background: #2b2420; }
-
-.workbench-intro { max-width: 60ch; margin-top: 0.8em; }
-.bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 72px) clamp(28px, 4vw, 56px); margin-top: clamp(32px, 5vw, 56px); }
-.bench-item { display: grid; gap: 18px; align-content: start; }
-.bench-shot { margin: 0 6px; }
-.bench-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
-.bench-copy h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); margin: 0 0 2px; }
-.bench-copy > p { margin: 0 0 6px; }
-.bench-copy .hard-part { margin-bottom: 0; }
-@media (max-width: 820px) { .bench { grid-template-columns: 1fr; } }
 
 .more-list { list-style: none; padding: 0; margin: clamp(28px, 4vw, 44px) 0 0; display: grid; gap: 18px; max-width: 70ch; }
 .more-list li { display: grid; gap: 2px; padding-bottom: 14px; border-bottom: 1.5px dashed rgba(31, 27, 23, 0.22); }
