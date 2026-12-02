@@ -81,6 +81,7 @@ export default async function Home() {
     <>
       <a className="skip" href="#games">Skip to games</a>
       <div className="binding" aria-hidden="true" />
+      <div className="page-edge" aria-hidden="true" />
       <PencilTrail />
       <InkEngine />
       <Crumple />
