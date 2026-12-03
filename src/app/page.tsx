@@ -211,7 +211,7 @@ export default async function Home() {
                 what changed, the database merges entry by entry, and the other devices get told to pull.
               </HardPart>
               <div className="btns">
-                <InkButton href="https://someshthakur.tech/spindle/" fill seed={14} external>Open Spindle</InkButton>
+                <InkButton href="https://spindle.someshthakur.tech/" fill seed={14} external>Open Spindle</InkButton>
                 <InkButton href="https://github.com/Somesh-Thakur/spindle" seed={15} external>Read the code</InkButton>
               </div>
             </div>

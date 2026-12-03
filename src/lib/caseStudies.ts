@@ -176,7 +176,7 @@ export const caseStudies: CaseStudy[] = [
       "Measure memory before choosing a stack. The desktop app's own Rust code uses about 10 MB, but the full app uses about 510 MB, almost all of it the web engine and the player inside it. Rewriting in more Rust wouldn't change that.",
     ],
     links: [
-      { label: "Open Spindle", href: "https://someshthakur.tech/spindle/" },
+      { label: "Open Spindle", href: "https://spindle.someshthakur.tech/" },
       { label: "Read the code", href: "https://github.com/Somesh-Thakur/spindle" },
     ],
   },
