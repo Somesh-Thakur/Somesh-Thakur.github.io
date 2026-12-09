@@ -85,7 +85,7 @@ export default async function Home() {
     ...(hasSupabase ? [{ id: "guestbook", label: "Guestbook" }] : []),
     { id: "contact", label: "Say hi" },
   ];
-  const contactPage = hasSupabase ? 10 : 9;
+  const contactPage = hasSupabase ? 11 : 10;
 
   return (
     <>
@@ -344,9 +344,54 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.7 smaller things ───────── */}
-        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+        {/* ───────── p.7 on my desk: work in progress ───────── */}
+        <section className="page desk" id="desk" aria-labelledby="desk-title">
           <span className="folio">p. 7</span>
+          <h2 id="desk-title" data-write>On my desk right now</h2>
+          <p className="lede desk-intro">Two things I&apos;m building at the moment. Both are early, so these are work-in-progress shots.</p>
+          <div className="desk-grid">
+            <article className="desk-item">
+              <div className="shots">
+                <figure className="shot" style={{ ["--tilt" as string]: "-2deg" }}>
+                  <span className="tape tape-sm" />
+                  <img src="/work/rc-sim-drone.webp" alt="A racing FPV drone with orange propellers resting on a concrete pad" width={960} height={540} loading="lazy" decoding="async" />
+                </figure>
+                <figure className="shot" style={{ ["--tilt" as string]: "2.4deg" }}>
+                  <span className="tape tape-sm" />
+                  <img src="/work/rc-sim-world.webp" alt="The flying field: grass, trees, an old brick factory with a chimney and mountains behind" width={960} height={540} loading="lazy" decoding="async" />
+                </figure>
+              </div>
+              <h3>An RC sim with real physics</h3>
+              <p className="made">Solo project, in development in Unity 6.</p>
+              <p>
+                Fly, drive and sail the RC toys pros use to shoot videos: FPV drones first, then cars and boats,
+                all with real physics.
+              </p>
+              <p className="desk-goal">
+                <span className="note">the goal</span> Flight a real FPV pilot believes. The flight controller and
+                physics are their own C# module with their own tests, kept apart from Unity so they can be checked
+                without opening the game.
+              </p>
+            </article>
+            <article className="desk-item">
+              <figure className="shot" style={{ ["--tilt" as string]: "1.4deg" }}>
+                <span className="tape tape-sm" />
+                <img src="/work/clear-seat.webp" alt="Clear Seat: a 3D model of an arena seen from above, with numbered seating sections around a lit stage" width={748} height={719} loading="lazy" decoding="async" />
+              </figure>
+              <h3>Clear Seat</h3>
+              <p className="made">Solo project, in development.</p>
+              <p>
+                A better way to sell tickets. Buyers pick a section on a 3D model of the venue, then choose their
+                seats row by row. It handles arenas and theatres, and venues get a room planner and an embed for
+                their own website.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {/* ───────── p.8 smaller things ───────── */}
+        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+          <span className="folio">p. 8</span>
           <div className="drawer-head">
             <div>
               <h2 id="projects-title" data-write>Smaller things</h2>
@@ -385,9 +430,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.8 character sheet ───────── */}
+        {/* ───────── p.9 character sheet ───────── */}
         <section className="page sheet" id="about" aria-labelledby="about-title">
-          <span className="folio">p. 8</span>
+          <span className="folio">p. 9</span>
           <h2 id="about-title" data-write>About me: character sheet</h2>
           <div className="sheet-box">
             <Sketch
@@ -439,10 +484,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.9 guestbook (only when Supabase is connected) ───────── */}
+        {/* ───────── p.10 guestbook (only when Supabase is connected) ───────── */}
         {hasSupabase && (
           <section className="page guest" id="guestbook" aria-labelledby="guest-title">
-            <span className="folio">p. 9</span>
+            <span className="folio">p. 10</span>
             <h2 id="guest-title" data-write>Sign the guestbook</h2>
             <p className="lede">
               Leave a note, a doodle, or both. It sticks to this page for everyone to see. I read every
