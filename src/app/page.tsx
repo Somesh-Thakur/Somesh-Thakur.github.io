@@ -36,6 +36,14 @@ const stillframeFeatures = [
   "No admin rights, no ads, no accounts, no telemetry",
 ];
 
+const netDoctorFeatures = [
+  "Speed test that marks every lag spike, plus lag under load",
+  "Real ping to Steam's relay servers around the world",
+  "Deep scan: is it your PC, WiFi, router or provider?",
+  "One-click fixes, each one saved first so Undo puts it back",
+  "Pre-game cleanup of apps eating CPU, memory or bandwidth",
+];
+
 const toonreelFeatures = [
   "Write a skit, get a 1080×1920 reel",
   "Blocky 3D or flat 2D characters, lip-synced",
@@ -44,7 +52,7 @@ const toonreelFeatures = [
   "No subscription, no watermark",
 ];
 
-const tools = ["Godot 4", "GDScript", "C++", "HLSL / Direct3D 11", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
+const tools = ["Godot 4", "GDScript", "C++", "Rust", "HLSL / Direct3D 11", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
 
 /** "The hard part" note under a project: what was actually difficult to build. */
 function HardPart({ children, href }: { children: React.ReactNode; href?: string | null }) {
@@ -72,11 +80,12 @@ export default async function Home() {
     { id: "spindle", label: "Spindle" },
     { id: "toonreel", label: "ToonReel" },
     { id: "stillframe", label: "Stillframe" },
+    { id: "netdoctor", label: "Net Doctor" },
     { id: "about", label: "About me" },
     ...(hasSupabase ? [{ id: "guestbook", label: "Guestbook" }] : []),
     { id: "contact", label: "Say hi" },
   ];
-  const contactPage = hasSupabase ? 9 : 8;
+  const contactPage = hasSupabase ? 10 : 9;
 
   return (
     <>
@@ -293,9 +302,51 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.6 smaller things ───────── */}
-        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+        {/* ───────── p.6 gamer net doctor ───────── */}
+        <section className="page spindle stillframe" id="netdoctor" aria-labelledby="netdoctor-title">
           <span className="folio">p. 6</span>
+          <div className="spindle-grid">
+            <div>
+              <h2 id="netdoctor-title" data-write>Gamer Net Doctor</h2>
+              <p className="made">Solo project. Released on 9 Dec 2026.</p>
+              <p className="lede">
+                Find out why your game lags, then fix it in one click. A free Windows app with a speed test
+                that shows lag spikes, a deep scan that finds where the problem is, and a pre-game cleanup.
+              </p>
+              <ul className="checklist">
+                {netDoctorFeatures.map((f, i) => (
+                  <li key={f}><Tick delay={i * 0.25} /><span>{f}</span></li>
+                ))}
+              </ul>
+              <p className="note stack-note">made with Rust, Tauri and Svelte</p>
+              <HardPart>
+                Telling where lag comes from. The scan pings your router and the internet at the same time:
+                packet loss that starts at the router points at your WiFi or router, loss that only shows up
+                further out points at your provider. Lag under load comes from comparing response times while
+                idle against response times during a full-speed download.
+              </HardPart>
+              <div className="btns">
+                <InkButton href="https://someshthakur.tech/gamer-net-doctor/" fill seed={22} external>See Net Doctor</InkButton>
+                <InkButton href="https://github.com/Somesh-Thakur/gamer-net-doctor" seed={23} external>Read the code</InkButton>
+              </div>
+            </div>
+            <figure className="shot stillframe-shot" style={{ ["--tilt" as string]: "-1.4deg" }}>
+              <span className="tape tape-sm" />
+              <img
+                src="/work/gamer-net-doctor.webp"
+                alt="Gamer Net Doctor after a speed test: 244 Mbps download with amber lag-spike marks, ping, jitter, packet loss and the path from your PC to the game server"
+                width={1099}
+                height={720}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </section>
+
+        {/* ───────── p.7 smaller things ───────── */}
+        <section className="page drawer" id="projects" aria-labelledby="projects-title">
+          <span className="folio">p. 7</span>
           <div className="drawer-head">
             <div>
               <h2 id="projects-title" data-write>Smaller things</h2>
@@ -334,9 +385,9 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.7 character sheet ───────── */}
+        {/* ───────── p.8 character sheet ───────── */}
         <section className="page sheet" id="about" aria-labelledby="about-title">
-          <span className="folio">p. 7</span>
+          <span className="folio">p. 8</span>
           <h2 id="about-title" data-write>About me: character sheet</h2>
           <div className="sheet-box">
             <Sketch
@@ -388,10 +439,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ───────── p.8 guestbook (only when Supabase is connected) ───────── */}
+        {/* ───────── p.9 guestbook (only when Supabase is connected) ───────── */}
         {hasSupabase && (
           <section className="page guest" id="guestbook" aria-labelledby="guest-title">
-            <span className="folio">p. 8</span>
+            <span className="folio">p. 9</span>
             <h2 id="guest-title" data-write>Sign the guestbook</h2>
             <p className="lede">
               Leave a note, a doodle, or both. It sticks to this page for everyone to see. I read every
