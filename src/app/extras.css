@@ -261,3 +261,9 @@ kbd {
 .desk-item .shot img { display: block; width: 100%; height: auto; }
 .desk-goal .note { color: var(--terracotta); font-size: 1.45rem; margin-right: 4px; }
 @media (max-width: 820px) { .desk-grid { grid-template-columns: 1fr; } }
+
+/* Propline's lead image sits in the same paper frame as the other games' art */
+.propline-art { margin: 0; }
+.propline-art img { display: block; width: 100%; height: auto; }
+/* with one project on the desk, keep it to a readable width */
+.desk-grid:has(> .desk-item:only-child) { grid-template-columns: minmax(0, 560px); }

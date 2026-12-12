@@ -52,7 +52,7 @@ const toonreelFeatures = [
   "No subscription, no watermark",
 ];
 
-const tools = ["Godot 4", "GDScript", "C++", "Rust", "HLSL / Direct3D 11", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
+const tools = ["Unity 6", "C#", "Godot 4", "GDScript", "C++", "Rust", "HLSL / Direct3D 11", "three.js", "TypeScript", "WebRTC", "React", "Supabase", "Tauri", "Python"];
 
 /** "The hard part" note under a project: what was actually difficult to build. */
 function HardPart({ children, href }: { children: React.ReactNode; href?: string | null }) {
@@ -115,9 +115,9 @@ export default async function Home() {
                 </span>
               </h1>
               <p className="lede hello-lede">
-                I make games, like a browser fighting game where your phone is the controller, and the
-                tools I wish existed, from a music player to live wallpapers that step aside when you
-                play. First-year CSE (Gaming Tech) student at SRM KTR.
+                I make games, like a browser fighting game where your phone is the controller and an RC
+                sim with real physics, and the tools I wish existed, from a music player to live wallpapers
+                that step aside when you play. First-year CSE (Gaming Tech) student at SRM KTR.
               </p>
               <div className="btns hello-btns">
                 <InkButton href="#games" fill seed={3}>Play my games</InkButton>
@@ -152,7 +152,8 @@ export default async function Home() {
           <span className="folio">p. 2</span>
           <h2 id="games-title" data-write>Games you can play right now</h2>
           <p className="games-intro">
-            Both run in the browser. No downloads, no accounts, <Mark kind="highlight">no ads</Mark>.
+            Two run right in your browser, and Propline is a free download for Windows. No accounts,{" "}
+            <Mark kind="highlight">no ads</Mark>.
           </p>
           <div className="game-list">
             {games.map((g, i) => {
@@ -195,6 +196,52 @@ export default async function Home() {
                 </article>
               );
             })}
+
+            {/* Propline is a Windows download, not an itch.io browser embed, so it has its own card */}
+            <article className="game game-2">
+              <div className="game-side">
+                <figure className="game-art propline-art">
+                  <span className="tape" style={{ top: -12, left: 24, transform: "rotate(-6deg)" }} />
+                  <img
+                    src="/work/propline-drone.webp"
+                    alt="Propline: an FPV drone flying over a mountain valley"
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+                <div className="shots">
+                  <figure className="shot" style={{ ["--tilt" as string]: "-2.5deg" }}>
+                    <span className="tape tape-sm" />
+                    <img src="/work/propline-car.webp" alt="Propline: an RC monster truck on the dirt track" width={960} height={540} loading="lazy" decoding="async" />
+                  </figure>
+                  <figure className="shot" style={{ ["--tilt" as string]: "3deg" }}>
+                    <span className="tape tape-sm" />
+                    <img src="/work/propline-plane.webp" alt="Propline: an RC motor glider in the air" width={960} height={540} loading="lazy" decoding="async" />
+                  </figure>
+                </div>
+              </div>
+              <div className="game-copy">
+                <h3 data-write>Propline</h3>
+                <p className="made">Solo project, made in Unity 6. Released on 12 Dec 2026.</p>
+                <p>
+                  A realistic RC simulator: fly FPV drones, drive six classes of RC car and pilot RC planes
+                  across seven maps, with replays and cinematic cameras. Built for an Xbox controller.
+                </p>
+                <ul className="tags" aria-label="Tags">
+                  {["Simulator", "FPV drones", "Windows"].map((t, k) => (
+                    <li key={t}><Mark kind="circle" color={["var(--olive)", "var(--mustard)", "var(--terracotta)"][k % 3]} seed={k + 12} delay={0.3 + k * 0.2}>{t}</Mark></li>
+                  ))}
+                </ul>
+                <HardPart>
+                  Physics a real pilot believes. It steps 1,000 times a second, and every motor, prop and battery is
+                  simulated, so throttle punch, prop wash and voltage sag feel right. Cars get real suspension and
+                  grip that changes with the surface; planes get lift, stall and wind.
+                </HardPart>
+                <InkButton href="https://propline.someshthakur.tech/" fill seed={13} external>Download for Windows</InkButton>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -348,31 +395,8 @@ export default async function Home() {
         <section className="page desk" id="desk" aria-labelledby="desk-title">
           <span className="folio">p. 7</span>
           <h2 id="desk-title" data-write>On my desk right now</h2>
-          <p className="lede desk-intro">Two things I&apos;m building at the moment. Both are early, so these are work-in-progress shots.</p>
+          <p className="lede desk-intro">What I&apos;m building at the moment. It&apos;s early, so this is a work-in-progress shot.</p>
           <div className="desk-grid">
-            <article className="desk-item">
-              <div className="shots">
-                <figure className="shot" style={{ ["--tilt" as string]: "-2deg" }}>
-                  <span className="tape tape-sm" />
-                  <img src="/work/rc-sim-drone.webp" alt="A racing FPV drone with orange propellers resting on a concrete pad" width={960} height={540} loading="lazy" decoding="async" />
-                </figure>
-                <figure className="shot" style={{ ["--tilt" as string]: "2.4deg" }}>
-                  <span className="tape tape-sm" />
-                  <img src="/work/rc-sim-world.webp" alt="The flying field: grass, trees, an old brick factory with a chimney and mountains behind" width={960} height={540} loading="lazy" decoding="async" />
-                </figure>
-              </div>
-              <h3>An RC sim with real physics</h3>
-              <p className="made">Solo project, in development in Unity 6.</p>
-              <p>
-                Fly, drive and sail the RC toys pros use to shoot videos: FPV drones first, then cars and boats,
-                all with real physics.
-              </p>
-              <p className="desk-goal">
-                <span className="note">the goal</span> Flight a real FPV pilot believes. The flight controller and
-                physics are their own C# module with their own tests, kept apart from Unity so they can be checked
-                without opening the game.
-              </p>
-            </article>
             <article className="desk-item">
               <figure className="shot" style={{ ["--tilt" as string]: "1.4deg" }}>
                 <span className="tape tape-sm" />
