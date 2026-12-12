@@ -1,0 +1,27 @@
+# Somesh Thakur
+
+> Somesh Thakur (Somesh Sanjay Thakur, also known as Mark60a2) is a game developer and first-year B.Tech CSE (Gaming Technology) student at SRM Institute of Science and Technology, Kattankulathur. He made Propline, a realistic RC simulator, and Blood Oath, a browser fighting game played with phones as controllers, plus tools such as Stillframe, Gamer Net Doctor, Spindle and ToonReel.
+
+All projects below are solo projects by Somesh Thakur.
+
+## Games
+
+- [Propline](https://propline.someshthakur.tech/): realistic RC simulator for FPV drones, RC cars and RC planes, with physics stepped 1,000 times a second. Unity 6, Windows. Released 12 Dec 2026.
+- [Blood Oath](https://mark60a2.itch.io/blood-oath): 2.5D weapons fighting game in the browser where each player's phone is the controller; rollback netcode over WebRTC. Released 4 Nov 2026. [How it was built](https://someshthakur.tech/work/blood-oath/)
+- [Boomtown Tycoon](https://mark60a2.itch.io/boomtown-tycoon): multiplayer Indian board game in the browser. Released 7 Nov 2026.
+
+## Apps and tools
+
+- [Stillframe](https://someshthakur.tech/Stillframe/): live wallpapers for Windows 11 that unload when a game goes fullscreen. C++, Direct3D 11, HLSL.
+- [Gamer Net Doctor](https://someshthakur.tech/gamer-net-doctor/): Windows app that finds why a game lags and fixes it. Rust, Tauri.
+- [Spindle](https://spindle.someshthakur.tech/): music player with live lyrics whose library syncs across phone, web and Windows. React, Supabase, Tauri. [How it was built](https://someshthakur.tech/work/spindle/)
+- [ToonReel](https://someshthakur.tech/toonreel/): open-source AI-agent skill that turns a written skit into a lip-synced cartoon reel. [How it was built](https://someshthakur.tech/work/toonreel/)
+
+## Links
+
+- [Portfolio](https://someshthakur.tech/)
+- [Resume (PDF)](https://someshthakur.tech/Somesh-Thakur-Resume.pdf)
+- [GitHub](https://github.com/Somesh-Thakur)
+- [itch.io](https://mark60a2.itch.io)
+- [LinkedIn](https://www.linkedin.com/in/somesh-thakur-30r07/)
+- [YouTube](https://www.youtube.com/@Mark60a2)

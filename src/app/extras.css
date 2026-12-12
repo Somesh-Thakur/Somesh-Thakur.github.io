@@ -267,3 +267,5 @@ kbd {
 .propline-art img { display: block; width: 100%; height: auto; }
 /* with one project on the desk, keep it to a readable width */
 .desk-grid:has(> .desk-item:only-child) { grid-template-columns: minmax(0, 560px); }
+
+.about-bio { max-width: 68ch; margin: 0.6em 0 1.4em; }

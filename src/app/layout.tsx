@@ -2,10 +2,11 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./extras.css";
 import "./theme.css";
+import { structuredData } from "@/lib/schema";
 
-const title = "Somesh Thakur's sketchbook";
+const title = "Somesh Thakur: game developer, maker of Propline and Blood Oath";
 const description =
-  "Somesh Thakur makes free browser games and the apps around them. First-year CSE (Gaming Tech) student at SRM KTR.";
+  "Somesh Thakur (Mark60a2) is a game developer and B.Tech CSE (Gaming Technology) student at SRM IST, Kattankulathur. Maker of Propline, Blood Oath, Stillframe and Gamer Net Doctor.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://someshthakur.tech"),
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     description,
     url: "https://someshthakur.tech",
     siteName: "Somesh Thakur",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Somesh Thakur's sketchbook: I make free browser games and the apps around them" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Somesh Thakur, game developer: a hand-drawn sketchbook portfolio" }],
     type: "website",
   },
   twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
@@ -37,26 +38,6 @@ export const viewport: Viewport = {
 // Also pick the theme before first paint (saved choice, else the system setting) so there's no flash.
 const boot = `try{var d=document.documentElement,t=null;try{t=localStorage.getItem('sketchbook-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('draw-ready')}catch(e){}`;
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Somesh Sanjay Thakur",
-  alternateName: "Mark60a2",
-  email: "mailto:someshrthakur@gmail.com",
-  url: "https://someshthakur.tech",
-  image: "https://someshthakur.tech/pfp.webp",
-  jobTitle: "Full-stack developer and game maker",
-  affiliation: { "@type": "CollegeOrUniversity", name: "SRM Institute of Science and Technology, Kattankulathur" },
-  sameAs: [
-    "https://github.com/Somesh-Thakur",
-    "https://www.linkedin.com/in/somesh-thakur-30r07/",
-    "https://mark60a2.itch.io",
-    "https://instagram.com/mark60a2",
-    "https://instagram.com/itz__somesh_thakur",
-    "https://www.youtube.com/@Mark60a2",
-  ],
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -64,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="preload" href="/fonts/shantell-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/nanum-pen-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </head>
       <body>{children}</body>
     </html>

@@ -458,6 +458,12 @@ export default async function Home() {
         <section className="page sheet" id="about" aria-labelledby="about-title">
           <span className="folio">p. 9</span>
           <h2 id="about-title" data-write>About me: character sheet</h2>
+          <p className="lede about-bio">
+            I&apos;m Somesh Sanjay Thakur, also known as Mark60a2: a game developer and first-year B.Tech CSE
+            (Gaming Technology) student at SRM Institute of Science and Technology, Kattankulathur. I made
+            Propline, a realistic RC simulator, and Blood Oath, a browser fighting game you play with your phone,
+            plus tools like Stillframe, Gamer Net Doctor, Spindle and ToonReel.
+          </p>
           <div className="sheet-box">
             <Sketch
               w={1000} h={600} stretch className="sheet-frame"
