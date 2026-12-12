@@ -72,7 +72,7 @@ Visitor = new player. Somesh = the character they're inspecting.
 - **Instagram (business / game dev):** https://instagram.com/mark60a2
 - **Instagram (personal):** https://instagram.com/itz__somesh_thakur
 - **LinkedIn:** https://www.linkedin.com/in/somesh-thakur-30r07/
-- **GitHub:** https://github.com/Somesh-Thakur · **itch.io:** https://mark60a2.itch.io · **YouTube:** https://www.youtube.com/@Mark60a2 · **Discord:** https://discord.gg/kr4euTBVzt
+- **GitHub:** https://github.com/Somesh-Thakur · **itch.io:** https://mark60a2.itch.io · **YouTube:** https://www.youtube.com/@Mark60a2 · **Discord:** https://discord.gg/MtxrzAR8nu
 - **Avatar:** `assets/pfp.webp` — hand-drawn sketch, black hoodie + round glasses, mustard / olive / terracotta wash on cream paper
 - **Resume:** none — drop the "download save file" button
 - **Order:** 1) Games (Blood Oath, Boomtown Tycoon) → 2) Spindle → 3) everything else

@@ -6,7 +6,7 @@ export const socials = [
   { id: "github", label: "GitHub", handle: "Somesh-Thakur", href: "https://github.com/Somesh-Thakur", icon: "brackets" },
   { id: "itch", label: "itch.io", handle: "mark60a2", href: "https://mark60a2.itch.io", icon: "gamepad" },
   { id: "youtube", label: "YouTube", handle: "@Mark60a2", href: "https://www.youtube.com/@Mark60a2", icon: "play" },
-  { id: "discord", label: "Discord", handle: "Join the server", href: "https://discord.gg/kr4euTBVzt", icon: "bubble" },
+  { id: "discord", label: "Discord", handle: "Join the server", href: "https://discord.gg/MtxrzAR8nu", icon: "bubble" },
 ] as const;
 
 export const games = [
