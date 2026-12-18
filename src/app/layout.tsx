@@ -18,10 +18,10 @@ export const metadata: Metadata = {
     description,
     url: "https://someshthakur.tech",
     siteName: "Somesh Thakur",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Somesh Thakur, game developer: a hand-drawn sketchbook portfolio" }],
+    images: [{ url: "/og-2026-12.png", width: 1200, height: 630, alt: "Somesh Thakur, game developer: a hand-drawn sketchbook portfolio" }],
     type: "website",
   },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/og-2026-12.png"] },
   verification: { google: "9nKPpkX1ZHYzt_Pz4TEKeFXTnLXPx15dGeQn8Za1Z9Y" },
   icons: { icon: "/favicon.svg" },
 };
