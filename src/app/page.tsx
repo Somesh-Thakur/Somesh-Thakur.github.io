@@ -115,9 +115,9 @@ export default async function Home() {
                 </span>
               </h1>
               <p className="lede hello-lede">
-                I make games, like a browser fighting game where your phone is the controller and an RC
-                sim with real physics, and the tools I wish existed, from a music player to live wallpapers
-                that step aside when you play. First-year CSE (Gaming Tech) student at SRM KTR.
+                I build games and the software around them: Propline, an RC simulator in Unity with real
+                physics, Blood Oath, a fighting game you play with your phone, and native Windows apps in C++
+                and Rust. First-year CSE (Gaming Tech) student at SRM KTR.
               </p>
               <div className="btns hello-btns">
                 <InkButton href="#games" fill seed={3}>Play my games</InkButton>
