@@ -12,6 +12,7 @@ All projects below are solo projects by Somesh Thakur.
 
 ## Apps and tools
 
+- [Hopover](https://github.com/Somesh-Thakur/hopover): developer CLI that finds breaking changes in dependency upgrades, guides coding agents through fixes, and verifies the results by running the project’s tests.
 - [Stillframe](https://someshthakur.tech/Stillframe/): live wallpapers for Windows 11 that unload when a game goes fullscreen. C++, Direct3D 11, HLSL.
 - [Gamer Net Doctor](https://someshthakur.tech/gamer-net-doctor/): Windows app that finds why a game lags and fixes it. Rust, Tauri.
 - [Spindle](https://spindle.someshthakur.tech/): music player with live lyrics whose library syncs across phone, web and Windows. React, Supabase, Tauri. [How it was built](https://someshthakur.tech/work/spindle/)

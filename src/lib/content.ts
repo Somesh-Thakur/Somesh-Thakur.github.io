@@ -46,6 +46,11 @@ export const games = [
 /** Smaller projects, kept to one line each. Everything else is on GitHub. */
 export const moreProjects = [
   {
+    title: "Hopover",
+    what: "A developer CLI that spots breaking changes in dependency upgrades, lets a coding agent apply the fixes, and runs your tests to verify them.",
+    href: "https://github.com/Somesh-Thakur/hopover",
+  },
+  {
     title: "TabDeck",
     what: "Turns an old Android tablet into a touch control panel and low-latency second screen for a Windows PC, over one USB cable.",
     href: "https://github.com/Somesh-Thakur/TabDeck",
